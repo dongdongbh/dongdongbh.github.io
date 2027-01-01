@@ -5,7 +5,7 @@ description: "Dongda Li (李东达), also known as dongdongbh, researches machin
 date: 2019-12-13T11:48:41-04:00
 ---
 
-I’m Dongda Li (李东达), also known as dongdongbh. I’m a PhD researcher at Syracuse University’s [Institute for Artificial Intelligence](https://instituteai.syracuse.edu/). I study how vision-language models interpret scenes and how to tell whether a robot has done a good job. I also work on efficient LLMs and on honest evaluation in machine learning.
+I’m Dongda Li (李东达), also known as dongdongbh. I’m a PhD researcher at Syracuse University’s [Institute for Artificial Intelligence](https://instituteai.syracuse.edu/). I study how vision-language models interpret scenes and how to tell whether a robot has done a good job. I also work on efficient LLMs.
 
 Before my PhD, I worked on navigation and control for aircraft and robots, then used reinforcement learning to solve packing problems. I founded [Mindwtr](https://mindwtr.app/), an open-source Getting Things Done (GTD) app used by more than 30,000 people. I wrote about [why I built it](/blog/mindwtr/).
 
