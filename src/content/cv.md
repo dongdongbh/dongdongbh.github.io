@@ -100,7 +100,7 @@ I also study the reliability of automatic robot-policy evaluators, including rew
 <p><em>Efficient Evidence Bottlenecks for Compositional Vision-Language Understanding</em></p>
 <p>Awarded an ACCESS-CI Discover research computing allocation supporting experiments on efficient compositional vision-language models.</p>
 </div>
-<p class="cv-entry__meta">2026</p>
+<p class="cv-entry__meta">2026–2027</p>
 </div>
 
 ## Product Engineering & Open Source {#engineering}
