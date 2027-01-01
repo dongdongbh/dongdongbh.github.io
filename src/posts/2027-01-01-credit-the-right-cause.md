@@ -1,29 +1,30 @@
 ---
 permalink: /blog/credit-the-right-cause/
 date: 2027-01-01T00:00:00-05:00
-title: "Six Easy Ways to Credit a Gain to the Wrong Cause"
+last_modified_at: 2027-01-01T01:10:30-05:00
+title: "What Reproducing an ML Result Can’t Tell You"
 categories:
   - Blog
 tags:
   - research
   - machine learning
   - reproducibility
-description: "We reran the released code of 30 machine learning papers. Most headline numbers reproduced, but the credited cause often held only in part. Six checks help."
+description: "We audited 30 machine learning papers. Of the 20 we could run, 15 reproduced the headline score and 9 fully supported the authors’ explanation for the gain."
 ---
 
-We reran the released code of 30 machine learning papers, drawn at random from papers at three large conferences whose released code looked cheap to rerun, and then tested whether each paper's gain came from the cause the paper named. Among the 20 papers whose code ran within our budget, the headline number reproduced for 15, yet the credited cause held in full for only 9.
+Suppose a paper reports that a new data augmentation technique raises accuracy from 80% to 84%. You rerun the code and get 84% too. How much of that four-point gain came from the augmentation?
 
-This post explains the six patterns behind that gap. None of them needs bad intent. They are easy mistakes, and our own audit made mistakes of the same kind. Each pattern has a cheap check.
+Then you notice that the new model trained twice as long. You give the baseline the same training time, and it reaches 83%. **With training time held constant, the advantage is one point.**
 
----
+That example is hypothetical. The question drove our audit of 30 machine learning papers from three major conferences. We could run 20 within our budget. We reproduced the headline score in 15 of those 20 papers. In 9 of the 20, our tests fully supported the authors’ explanation for the gain.
 
 ## What "the cause of a gain" means
 
-A paper makes two claims. The first is a number: "our method scores 84% and the baseline scores 80%." A **baseline** is the older method the paper compares against. The second claim is a reason: "the gain comes from our new component."
+The 84% tells us how well the whole training recipe worked. To find out what the augmentation contributed, we need to know how well the same recipe would have worked without it.
 
-Rerunning the code tests the first claim. The second needs two more tests. An **ablation** removes only the credited component and keeps everything else the same. A **control** is a run that should show no effect, such as a run with shuffled labels.
+An **ablation** tests that question by removing one component and holding everything else fixed. A **control** checks whether the experiment can produce an apparent effect where we expect none, for example after shuffling the labels.
 
-Here is a made-up example. A paper adds a new data augmentation and reports 84% against a baseline's 80%, but the new runs also trained twice as long. Suppose a baseline trained for the same time reaches 83%. Then the augmentation earns 1 point, and the longer training earns 3. The number is correct. The story about the number is mostly wrong.
+Across the audit, we found six patterns that can make a gain hard to interpret. Each comes with a check you can run on your own work. We learned to use several of them the hard way.
 
 ## How we checked
 
@@ -40,7 +41,7 @@ With 30 papers, every rate is rough. A **95% interval** gives the range of true 
 | Credited cause did not hold | 3 of 20 | 15% |
 | Passed every check we ran | 7 of 20 | 35% |
 
-The good news: most code ran, most numbers reproduced, and 7 of the 20 passed every check.
+Seven papers passed every check we ran. The six patterns below can overlap, so their counts don’t add up to a total.
 
 ## Pattern 1: settings in the code differ from the paper
 
@@ -132,4 +133,4 @@ Thirty papers give wide intervals. Our rates cover only papers whose code looked
 
 ---
 
-Every check in this post was possible only because the authors released their code. Nine of twenty credited causes held in full, and authors can run each check above before they submit.
+We could ask these questions because the authors shared their code. When you see a four-point gain in your own experiment, try writing down the one comparison that would change your explanation. In the opening example, that was the baseline trained for twice as long. It was the 83% run that told us what the 84% meant.
