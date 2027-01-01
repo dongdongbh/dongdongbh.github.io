@@ -11,6 +11,7 @@
 /assets/pdf/UBC.pdf
 /assets/pdf/basic.pdf
 /baidu_verify_CRSaXcVqvi.html
+/blog/credit-the-right-cause/
 /blog/dongdong-site-launched/
 /blog/expose-Intranet/
 /blog/file-server/
