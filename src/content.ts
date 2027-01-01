@@ -90,6 +90,5 @@ export const dateLabel = (date: string, format: Intl.DateTimeFormatOptions) =>
 
 export const archives = {
   'year-archive': 'Blog', categories: 'Posts by category', tags: 'Posts by tag',
-  'tag-archive': 'Posts by tag', 'collection-archive': 'Posts by collection',
-  'page-archive': 'Page archive', sitemap: 'Sitemap',
+  sitemap: 'Sitemap',
 };

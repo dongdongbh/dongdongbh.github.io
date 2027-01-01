@@ -18,7 +18,7 @@ const number = paginated.indexOf(Astro.url.pathname) + 2;
 const pagination = number > 1;
 const blog = section === 'year-archive';
 const field = section === 'categories' ? 'categories' : 'tags';
-const groups = ['tags','tag-archive','categories'].includes(section)
+const groups = ['tags','categories'].includes(section)
   ? [...new Set(posts.flatMap(p => p[field]))].map(name => ({name, posts: posts.filter(p => p[field].includes(name))}))
     .sort((a,b) => b.posts.length - a.posts.length) : [];
 const years = [...new Set(posts.map(p => p.date.slice(0,4)))];
@@ -60,7 +60,7 @@ const indexed = section === 'About' || section === 'projects';
         <h2>{g.name}</h2><PostList posts={g.posts}/><a href="#page-title">Back to top</a>
       </section>)}
     </>}
-    {['sitemap','page-archive'].includes(section) && <>
+    {section === 'sitemap' && <>
       <h2>Pages</h2>
       <ul>
         <li><a href="/">Dongda Li</a></li>
@@ -70,7 +70,7 @@ const indexed = section === 'About' || section === 'projects';
       </ul>
       <a href="/sitemap.xml">XML sitemap</a>
     </>}
-    {['sitemap','collection-archive'].includes(section) && <><h2 id="posts">Posts</h2><PostList posts={posts}/><h2 id="notes">Notes</h2><PostList posts={notes}/></>}
+    {section === 'sitemap' && <><h2 id="posts">Posts</h2><PostList posts={posts}/><h2 id="notes">Notes</h2><PostList posts={notes}/></>}
     {pagination && <>
       <PostList posts={posts.slice((number - 1) * pageSize, number * pageSize)}/>
       <nav class="text-links" aria-label="Post pages">

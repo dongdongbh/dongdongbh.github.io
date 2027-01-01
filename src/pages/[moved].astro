@@ -1,0 +1,15 @@
+---
+import Site from '../components/Site.astro';
+
+// Old archive addresses that now forward to the page with the same content.
+export const getStaticPaths = () => [
+  { params: { moved: 'tag-archive' }, props: { to: '/tags/', name: 'Posts by tag' } },
+  { params: { moved: 'collection-archive' }, props: { to: '/year-archive/', name: 'Blog' } },
+  { params: { moved: 'page-archive' }, props: { to: '/sitemap/', name: 'Sitemap' } },
+];
+const { to, name } = Astro.props;
+---
+<Site title={name} description={`This page has moved to ${name}.`} noindex>
+  <meta slot="head" http-equiv="refresh" content={`0; url=${to}`} />
+  <p>Continue to <a href={to}>{name}</a>.</p>
+</Site>
