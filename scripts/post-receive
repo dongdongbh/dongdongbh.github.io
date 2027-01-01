@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo=$(git rev-parse --absolute-git-dir)
+unset GIT_DIR GIT_WORK_TREE
+branch=refs/heads/master
+while read -r oldrev newrev ref; do
+  [[ "$ref" == "$branch" && "$newrev" != 0000000000000000000000000000000000000000 ]] || continue
+  exec 9>"$repo/deploy.lock"
+  flock 9
+  [[ $(git --git-dir="$repo" rev-parse "$branch") == "$newrev" ]] || exit 0
+
+  work=$(mktemp -d "$HOME/website-build.XXXXXXXX")
+  trap 'rm -rf -- "$work"' EXIT
+  git --git-dir="$repo" archive "$newrev" | tar -x -C "$work"
+  cd "$work"
+  export TMPDIR="$work" ASTRO_TELEMETRY_DISABLED=1
+  export PATH="$HOME/.local/website-node/node_modules/.bin:$PATH"
+  npm ci --include=dev --no-audit --no-fund
+  npm run build
+
+  # Don't publish a stale build if another push landed while this ran.
+  [[ $(git --git-dir="$repo" rev-parse "$branch") == "$newrev" ]] || exit 0
+  rsync -a --delay-updates --delete-delay --exclude=/analytics.html dist/ /var/www/mysite/
+  exit 0
+done

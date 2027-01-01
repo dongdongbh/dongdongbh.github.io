@@ -6,28 +6,12 @@
 *.sublime-project
 *.sublime-workspace
 
-# Ruby gems and bundler output
-*.gem
-.bundle/
-vendor/
-**/vendor/bundle
-
 # Node.js and npm
 node_modules/
 npm-debug.log*
-package-lock.json
-codekit-config.json
 
 # macOS
 .DS_Store
-
-# Jekyll generated files
-_site/
-.jekyll-cache/
-.jekyll-metadata
-.sass-cache/
-_asset_bundler_cache
-test/
 
 # Misc build noise
 *.log
@@ -35,3 +19,6 @@ test/
 
 # Agent instructions
 AGENTS.md
+
+dist/
+.astro/

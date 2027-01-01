@@ -1,0 +1,81 @@
+---
+import Site from '../components/Site.astro';
+import PostList from '../components/PostList.astro';
+import { archives, posts, profiles, slug, paginated, pageSize } from '../content';
+import '../styles/cv.css';
+import '../styles/writing.css';
+
+export function getStaticPaths() {
+  return [
+    ...profiles.map(p => p.permalink.slice(1, -1)),
+    ...paginated.map(path => path.slice(1,-1)),
+    ...Object.keys(archives),
+  ].map(section => ({params: {section}}));
+}
+const section = Astro.params.section!;
+const page = profiles.find(p => p.permalink === Astro.url.pathname);
+const number = paginated.indexOf(Astro.url.pathname) + 2;
+const pagination = number > 1;
+const blog = section === 'year-archive';
+const field = section === 'categories' ? 'categories' : 'tags';
+const groups = ['tags','tag-archive','categories'].includes(section)
+  ? [...new Set(posts.flatMap(p => p[field]))].map(name => ({name, posts: posts.filter(p => p[field].includes(name))}))
+    .sort((a,b) => b.posts.length - a.posts.length) : [];
+const years = [...new Set(posts.map(p => p.date.slice(0,4)))];
+const title = page?.title ?? archives[section as keyof typeof archives] ?? 'Posts · Page '+number;
+const cv = section === 'cv';
+const indexed = section === 'About' || section === 'projects';
+---
+<Site title={title} description={page?.description ?? (pagination ? 'Page '+number+' of Dongda Li’s technical writing.' : undefined)}
+  noindex={page ? page.noindex : !pagination}>
+  <div class:list={{ archive: !cv, 'blog-index': blog, directory: indexed }} data-pagefind-body={indexed || undefined}>
+    {!cv && <header>
+      <h1 id="page-title" class="page__title">{title}</h1>
+      {indexed && page && <nav aria-label="On this page" class="text-links" data-pagefind-ignore>
+        {page.headings.map(h => <a href={'#'+h.id}>{h.title}</a>)}
+      </nav>}
+    </header>}
+    {section === 'terms' && page && (
+      <details id="table-of-contents">
+        <summary>On this page</summary>
+        <ul>{page.headings.map(h => <li><a href={'#'+h.id}>{h.title}</a></li>)}</ul>
+      </details>
+    )}
+    {page && <div class:list={{'page__content': !cv}} set:html={page.html} />}
+    {blog && <>
+      <nav class="text-links" aria-label="Browse posts">
+        <a href="/categories/">Categories</a><a href="/tags/">Tags</a>
+        <a href="https://dongdongbh.github.io/note/">Notes</a><a href="/feed.xml">RSS feed</a>
+      </nav>
+      {years.map(year => <section class="blog-year" id={year}>
+        <h2>{year}</h2>
+        <PostList posts={posts.filter(p => p.date.startsWith(year))} summaries />
+      </section>)}
+    </>}
+    {groups.length > 0 && <>
+      <nav class="text-links" aria-label="Topics">
+        {groups.map(g => <a href={'#'+slug(g.name)}>{g.name} ({g.posts.length})</a>)}
+      </nav>
+      {groups.map(g => <section id={slug(g.name)}>
+        <h2>{g.name}</h2><PostList posts={g.posts}/><a href="#page-title">Back to top</a>
+      </section>)}
+    </>}
+    {['sitemap','page-archive','archive-layout-with-content'].includes(section) && <>
+      <h2>Pages</h2>
+      <ul>
+        <li><a href="/">Dongda Li</a></li>
+        {profiles.map(p => <li><a href={p.permalink}>{p.title}</a></li>)}
+        {Object.entries(archives).map(([path,name]) => <li><a href={'/'+path+'/'}>{name}</a></li>)}
+      </ul>
+      <a href="/sitemap.xml">XML sitemap</a>
+    </>}
+    {['sitemap','collection-archive'].includes(section) && <><h2 id="posts">Posts</h2><PostList posts={posts}/></>}
+    {pagination && <>
+      <PostList posts={posts.slice((number - 1) * pageSize, number * pageSize)}/>
+      <nav class="text-links" aria-label="Post pages">
+        <a href="/year-archive/">All posts</a>
+        {paginated.map((href,i) => <a href={href} aria-current={i+2 === number ? 'page':undefined}>Page {i+2}</a>)}
+      </nav>
+    </>}
+  </div>
+</Site>

@@ -1,0 +1,106 @@
+---
+import Site from '../components/Site.astro';
+import PostList from '../components/PostList.astro';
+import { posts } from '../content';
+---
+<Site title="Machine learning and open-source software" home>
+  <header class="intro">
+    <div>
+      <h1 id="page-title">Dongda Li <span lang="zh">李东达</span></h1>
+      <p class="role">AI researcher &amp; product builder</p>
+      <p>I'm a PhD researcher at <a href="https://instituteai.syracuse.edu/">Syracuse University</a>. I study how vision-language models understand relationships in images and how reliably they can judge a robot’s work.</p>
+      <p>I also build <a href="#projects">Mindwtr</a>, an open-source task manager.</p>
+      <nav class="text-links" aria-label="Contact and profiles">
+        <a href="mailto:dli160@syr.edu">Email</a>
+        <a href="https://scholar.google.com/citations?user=rIFpsA0AAAAJ">Scholar</a>
+        <a href="https://github.com/dongdongbh">GitHub</a>
+        <a href="https://www.linkedin.com/in/dongda-li-509334247/">LinkedIn</a>
+        <a href="/assets/pdf/Dongda-Li-CV.pdf">CV (PDF)</a>
+      </nav>
+    </div>
+    <img src="/assets/images/profile.jpg" width="1440" height="1080" fetchpriority="high" alt="Dongda Li by a river surrounded by mountains">
+  </header>
+
+  <section id="research">
+    <h2>Selected research</h2>
+    <article class="work">
+      <svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <g stroke-dasharray="3 3"><path d="M46 28h67M46 73h67"/></g>
+        <g fill="#79b9b0"><circle cx="46" cy="28" r="13"/><circle cx="113" cy="73" r="13"/></g>
+        <g fill="#f4cf91"><rect x="100" y="15" width="26" height="26" rx="2"/><rect x="33" y="60" width="26" height="26" rx="2"/></g>
+        <path d="m78 23 5 5-5 5m0 35 5 5-5 5"/>
+      </svg>
+      <div>
+        <h3><a href="/cv/#vision-language-models-and-multimodal-reliability">Compositional reasoning in vision-language models</a></h3>
+        <p>Can a model tell “a circle left of a square” from the reverse? I trace where CLIP and SigLIP 2 retain that distinction and where their similarity scores lose it.</p>
+      </div>
+    </article>
+    <article class="work">
+      <svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M20 84h120M37 73l19-46 47 13" stroke-width="11"/>
+        <path d="M37 73l19-46 47 13" stroke="#96c8c0" stroke-width="7"/>
+        <g fill="#b3d9d1"><path d="M24 84v-8l6-7h14l6 7v8Z"/><circle cx="56" cy="27" r="9"/><circle cx="103" cy="40" r="6"/></g>
+        <path d="M103 46v6m-12 13v-8l5-5h14l5 5v8"/><path fill="#f4cf91" d="M95 68h16v16H95Z"/>
+      </svg>
+      <div>
+        <h3><a href="/projects/selection-regret/">Selection Regret</a></h3>
+        <p>How much does it cost to choose the wrong robot policy? I study when an automated evaluator ranks policies well but still picks the wrong one.</p>
+        <div class="text-links">
+          <a href="/projects/selection-regret/">Project</a>
+          <a href="https://arxiv.org/html/2612.47170v1">Paper</a>
+          <a href="https://github.com/dongdongbh/selection-regret">GitHub</a>
+        </div>
+      </div>
+    </article>
+    <a href="/cv/#publications">Publications</a>
+  </section>
+
+  <section id="updates">
+    <h2>Recent updates</h2>
+    <ul class="writing-list">
+      <li>
+        <time datetime="2026-12-29">Dec 2026</time>
+        <span>Senem Velipasalar and I shared our preprint <a href="https://arxiv.org/html/2612.47170v1">Selection Regret: Validating Automatic Evaluators for Robot Policies</a> on arXiv.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Selected projects</h2>
+    <article class="work">
+      <img src="/assets/images/mindwtr-og.png" width="1200" height="630" loading="lazy" alt="Mindwtr on desktop and mobile">
+      <div>
+        <h3><a href="https://mindwtr.app/">Mindwtr</a></h3>
+        <p>I created and maintain a local-first task manager for desktop, mobile and web. My work spans offline sync, AI integrations and cross-platform releases.</p>
+        <div class="text-links">
+          <a href="https://mindwtr.app/">Website</a>
+          <a href="https://github.com/dongdongbh/Mindwtr">GitHub</a>
+          <a href="/blog/mindwtr/">Why I built it</a>
+        </div>
+      </div>
+    </article>
+    <article class="work">
+      <svg viewBox="0 0 160 100" aria-hidden="true" fill="#a0d2c7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M27 17v67h106V17" fill="none"/>
+        <path d="M31 46h31v34H31zM66 61h40v19H66zM110 32h19v48h-19z"/>
+        <path d="M31 24h31v18H31zM66 35h40v22H66z" fill="#f4cf91"/>
+        <path d="M66 12h40v19H66z" fill="none" stroke-dasharray="3 3"/>
+      </svg>
+      <div>
+        <h3><a href="/projects/#rcql">RCQL</a></h3>
+        <p>How do you pack thousands of boxes with as little wasted space as possible? We trained a single model to handle packing problems of different sizes.</p>
+        <div class="text-links">
+          <a href="/projects/#rcql">Project</a>
+          <a href="https://www.sciencedirect.com/science/article/pii/S095070512100945X">Paper</a>
+          <a href="https://github.com/dongdongbh/RCQL">GitHub</a>
+        </div>
+      </div>
+    </article>
+    <a href="/projects/">All projects</a>
+  </section>
+  <section id="writing">
+    <h2>Recent writing</h2>
+    <PostList posts={posts.slice(0, 4)} />
+    <a href="/year-archive/">All posts</a>
+  </section>
+</Site>

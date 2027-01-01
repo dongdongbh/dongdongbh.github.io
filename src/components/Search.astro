@@ -1,0 +1,64 @@
+<button type="button" class="search__toggle" aria-label="Search" aria-haspopup="dialog" hidden>
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+  </svg>
+</button>
+<dialog id="site-search" aria-label="Search the site" closedby="any">
+  <div>
+    <input type="text" inputmode="search" id="search" aria-label="Search the site" placeholder="Search the site" autofocus />
+    <form method="dialog"><button>Close</button></form>
+  </div>
+  <p role="status"></p>
+  <ul id="results"></ul>
+  <a href="/year-archive/">Browse all posts</a>
+</dialog>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.search__toggle')!;
+  const dialog = document.querySelector('dialog')!;
+  const input = dialog.querySelector('input')!;
+  const results = dialog.querySelector('ul')!;
+  const status = dialog.querySelector('p')!;
+  button.hidden = false;
+  button.onclick = () => dialog.showModal();
+  const path = '/pagefind/pagefind.js';
+  type Result = { data(): Promise<{ url: string; meta: { title: string } }> };
+  input.oninput = async () => {
+    const query = input.value.trim();
+    results.replaceChildren();
+    status.textContent = '';
+    if (!query) return;
+    try {
+      const index = await import(/* @vite-ignore */ path);
+      const response = await index.debouncedSearch(query);
+      if (!response) return;
+      const hits: Result[] = response.results;
+      if (query !== input.value.trim()) return;
+      const items = await Promise.all(hits.map(hit => hit.data()));
+      if (query !== input.value.trim()) return;
+      status.textContent = items.length ? items.length + ' results' : 'No matching articles';
+      for (const item of items) {
+        const link = document.createElement('a');
+        link.href = item.url;
+        link.textContent = item.meta.title;
+        const row = document.createElement('li');
+        row.append(link);
+        results.append(row);
+      }
+    } catch {
+      if (query === input.value.trim()) status.textContent = 'Search unavailable. Browse the archive below.';
+    }
+  };
+</script>
+<style>
+  dialog {
+    background: var(--paper); color: var(--ink); width: min(36rem, 94%);
+    border: 1px solid var(--line); border-radius: 12px; padding: 1.4rem;
+    margin-block-start: 12dvh; max-height: 76dvh;
+  }
+  dialog:modal, dialog::backdrop { overscroll-behavior: contain; }
+  dialog::backdrop { overflow: hidden; background: #0d22278c; }
+  dialog div { display: flex; gap: 1rem; align-items: center; }
+  input { flex: 1; min-width: 0; font: inherit; padding: .4rem; }
+  ul { padding: 0; list-style: none; }
+  #results :global(li) { padding-block: .6rem; border-top: 1px solid var(--line); }
+</style>

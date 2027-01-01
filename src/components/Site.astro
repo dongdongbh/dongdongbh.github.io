@@ -1,0 +1,104 @@
+---
+import type { Post } from '../content';
+import Search from './Search.astro';
+import '../styles/site.css';
+import mathStyles from 'katex/dist/katex.min.css?url';
+
+interface Props {
+  title: string;
+  description?: string;
+  home?: boolean;
+  noindex?: boolean;
+  post?: Post;
+}
+const { title, home, noindex, post, description = 'Research notes and practical guides by Dongda Li on machine learning, Linux, and open-source software, including the Mindwtr GTD app.' } = Astro.props;
+const path = Astro.url.pathname === '/404/' ? '/404.html' : Astro.url.pathname;
+const origin = Astro.site!;
+const url = new URL(path, origin).href;
+const fullTitle = home ? 'Dongda Li | ' + title : title + ' | Dongda Li';
+const image = new URL(post?.header?.og_image ?? '/assets/images/og-default.png', origin).href;
+const person = { '@id': origin + 'About/#person' };
+const site = { '@id': origin + '#website' };
+const profile = path === '/About/';
+const graph = [
+  { '@type': 'Person', ...person, name: 'Dongda Li', alternateName: ['李东达', 'dongdongbh'],
+    url: origin + 'About/', image: origin + 'assets/images/bio-photo.jpg',
+    sameAs: ['https://github.com/dongdongbh','https://scholar.google.com/citations?user=rIFpsA0AAAAJ','https://www.linkedin.com/in/dongda-li-509334247/','https://x.com/dongdongbh'] },
+  { '@type': 'WebSite', ...site, url: origin.href, name: 'Dongda Li', publisher: person, inLanguage: 'en-HK' },
+  { '@type': profile ? 'ProfilePage' : home ? 'CollectionPage' : 'WebPage', '@id': url + '#webpage',
+    url, name: fullTitle, description, isPartOf: site, inLanguage: 'en-HK',
+    mainEntity: profile ? person : post ? { '@id': url + '#article' } : undefined },
+];
+const article = post && {
+  '@type': 'BlogPosting', '@id': url + '#article', url, headline: title, description, image,
+  datePublished: post.date, dateModified: post.last_modified_at ?? post.date,
+  author: person, publisher: person, mainEntityOfPage: { '@id': url + '#webpage' },
+  keywords: post.tags, video: post.videos?.map(v => ({
+    '@type': 'VideoObject', name: v.name, description: v.description, thumbnailUrl: v.thumbnail,
+    contentUrl: v.content_url, uploadDate: v.upload_date, duration: v.duration,
+  })),
+};
+const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': article ? [...graph, article] : graph }).replaceAll('<', '\\u003c');
+const nav = [['Research','/#research'],['Projects','/projects/'],['About','/About/'],['Blog','/year-archive/'],['CV','/cv/']];
+---
+<!doctype html>
+<html lang="en-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="author" content="Dongda Li" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Dongda Li" />
+    <meta property="og:type" content={post ? 'article' : 'website'} />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content="Dongda Li" />
+    <meta property="og:locale" content="en_HK" />
+    <meta name="twitter:site" content="@dongdongbh" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {Object.entries({title: fullTitle, description, image}).map(([key,value]) => <>
+      <meta property={'og:' + key} content={value} />
+      <meta name={'twitter:' + key} content={value} />
+    </>)}
+    {post && <>
+      <meta property="article:published_time" content={post.date} />
+      <meta property="article:modified_time" content={post.last_modified_at ?? post.date} />
+    </>}
+    {post?.math && <link rel="stylesheet" href={mathStyles} />}
+    <script type="application/ld+json" set:html={schema} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav id="site-nav" aria-label="Primary">
+        <a class="wordmark" href="/">Dongda Li</a>
+        <div class="site-links">
+          {nav.map(([name,href]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{name}</a>)}
+        </div>
+        <Search />
+      </nav>
+    </header>
+    <main id="main" class:list={{portfolio: home}}><slot /></main>
+    <footer id="footer" class="page__footer">
+      <nav class="text-links" aria-label="More links">
+        <a href="/About/">About</a><a href="https://dongdongbh.github.io/note/">Notes</a>
+        <a href="https://github.com/dongdongbh">GitHub</a><a href="https://x.com/dongdongbh">X</a>
+        <a href="/feed.xml">Feed</a><a href="/sitemap/">Sitemap</a><a href="/terms/">Privacy</a>
+      </nav>
+      &copy; 2019–{new Date().getFullYear()} Dongda Li
+    </footer>
+    <script is:inline>
+      if (location.hostname === 'dongdongbh.tech') {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-T5WX69V2D0';
+        document.head.append(tag);
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments)}
+        gtag('js', new Date());
+        gtag('config', 'G-T5WX69V2D0');
+      }
+    </script>
+  </body>
+</html>

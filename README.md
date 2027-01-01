@@ -1,54 +1,48 @@
-# dongdongbh.github.io
+# Dongda Li’s website
 
-Source for [https://dongdongbh.tech](https://dongdongbh.tech), a Jekyll site built on the Minimal Mistakes theme. The repo contains the Markdown content, data files, and configuration that feed both the local preview server and the production build triggered from AWS Lightsail.
-
-## Tech stack
-- **Jekyll 3.10** with Ruby/Bundler 2.3.x
-- **Minimal Mistakes 4.24.0** as a remote theme
-- MathJax for rendering LaTeX-heavy posts
-- Optional JS bundling via `npm` for assets in `assets/js`
-
-## Repository layout
-- `_posts/`, `_pages/`, `_data/`: primary content and metadata
-- `_includes/`, `_layouts/`, `_sass/`, `assets/`: theme overrides and custom assets
-- `banner.js`, `staticman.yml`, `google*.html`: site-specific static files
-- `_site/`: generated output (ignored)
-
-## Getting started
-1. Install Ruby ≥3.1 and Bundler 2.3.7 (`gem install bundler -v 2.3.7`).
-2. Install dependencies:
-   ```bash
-   bundle config set --local path 'vendor/bundle'
-   bundle install
-   ```
-3. (Optional) install npm packages with `npm install` if you plan to rebuild JS assets.
+[Dongda Li](https://dongdongbh.tech/) publishes his research, projects, CV and blog here. Astro renders static HTML. Nginx and GitHub Pages serve the same `dist/` directory. No application process runs on the web server.
 
 ## Local development
-- Live preview: `bundle exec jekyll serve --livereload`
-- Production build check: `bundle exec jekyll build`
-- Sanity checks: `bundle exec jekyll doctor`
-- Generated SEO checks: `python3 scripts/check-seo.py` after a production build. CI runs this before uploading the site.
-- Math-heavy posts rely on `_includes/mathjax.html`; keep LaTeX syntax valid (`$...$` inline, `$$...$$` block) when editing.
+
+Use the Node version in `.node-version`, npm and Python 3.11 or newer.
+
+```sh
+npm ci
+npm run dev
+```
+
+Run these checks before publishing. Preview the production build to exercise search, which Pagefind indexes after Astro finishes.
+
+```sh
+npm run check
+npm run build
+npm run preview
+```
+
+The build checks internal links and fragments, existing URLs, the feed, sitemap, videos and structured data. The two standalone search-engine verification files intentionally have no HTML document wrapper.
+
+## Content
+
+- Add dated Markdown files to `src/posts/`. Dot-prefixed drafts are excluded. Use a title, description, ISO date with time zone and an explicit permalink with leading and trailing slashes. Keep existing paths and capitalization unchanged.
+- Use `tags` and `categories` for grouping. Set `math: true` for TeX. KaTeX builds typeset HTML and accessible MathML. Only math posts load the local KaTeX stylesheet and fonts. Use fenced code blocks with a language for syntax highlighting. Add `{#stable-id}` to a heading to preserve its fragment when renaming it.
+- Edit `src/pages/index.astro` for the introduction, selected work and news. Profile and project content lives in `src/content/`. The Selection Regret project has its own page in `src/pages/projects/`.
+- Only trusted repository Markdown may contain HTML. Store public assets in `public/`, including verification files under their original names. Add published paths to `scripts/published-urls.txt`.
+- Keep the online CV and `public/assets/pdf/Dongda-Li-CV.pdf` in sync when updating the downloadable document.
 
 ## Deployment
-Pushing to the `master` branch of the Lightsail bare repo (`/srv/git/website.git`) runs the `post-receive` hook. The hook:
-1. Caches a working tree in `/var/www/build`.
-2. Installs gems into `vendor/bundle` (also cached).
-3. Runs `JEKYLL_ENV=production bundle exec jekyll build`.
-4. Syncs `_site/` into `/var/www/mysite`.
 
-Use `git push all` locally to update both GitHub and the server remote in one command. Watch the remote output for Bundler warnings or build failures.
+The GitHub Pages workflow builds on pushes to `master`. The server remote at `/srv/git/website.git` uses `scripts/post-receive`. Both publish the root site. Keep `astro.config.mjs` pointed at the canonical domain.
 
-## Content & contribution notes
-- Posts/pages use YAML front matter with `title`, `excerpt`, `categories`, `tags`, and `toc` fields in sentence case.
-- Keep assets organized under `assets/` and `_sass/`; avoid checking in `_site/` or other generated files.
-- Update screenshots or PDFs referenced from posts whenever you change substantive visual content.
+The server hook needs Git, Bash, flock, tar, rsync, Python and npm. The x86-64 Linux server has a private Node runtime and a copy of the hook installed. When updating either, run the following from a source checkout on the server after backing up the existing hook.
 
-## Search metadata
+```sh
+npm install --prefix "$HOME/.local/website-node" --ignore-scripts "node-linux-x64@$(cat .node-version)"
+install -m 755 scripts/post-receive /srv/git/website.git/hooks/post-receive
+```
 
-- Give posts a specific `description`; the site uses it for search/social metadata and archive summaries. Add `excerpt` when the automatic first paragraph is unsuitable for feeds.
-- Keep established titles and permalinks. Use `last_modified_at` for a substantive content update, not a routine build.
-- The shared SEO includes generate connected `Person`, `WebSite`, `WebPage`, and `BlogPosting` data. About uses `schema_type: ProfilePage`. Use `lang` only when a page differs from the site language.
-- A `videos` entry describes an actual player on that page: `name`, `description`, `thumbnail`, `content_url`, truthful first-publication `upload_date`, and ISO 8601 `duration`. Keep these in sync with the source and poster URLs.
-- Keep utility/demo pages crawlable with `noindex: true` and `sitemap: false`. Verification files stay published; repository-only configuration and scripts do not.
-- Cloudflare adds the production robots policy. Check the live response when changing crawler access. The research and measurement plan is in [docs/seo-geo-audit.md](docs/seo-geo-audit.md).
+The hook builds a fresh checkout, skips superseded revisions and syncs only after checks pass. It preserves the server-managed `analytics.html`. A failed post-receive hook leaves the Git ref updated. To retry, run the hook in the bare repository with the current master revision.
+
+```sh
+cd /srv/git/website.git
+printf '%s %s refs/heads/master\n' HEAD "$(git rev-parse refs/heads/master)" | hooks/post-receive
+```

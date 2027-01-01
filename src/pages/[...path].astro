@@ -1,0 +1,93 @@
+---
+import Site from '../components/Site.astro';
+import PostList from '../components/PostList.astro';
+import { posts, dateLabel, slug, type Post } from '../content';
+import '../styles/writing.css';
+import 'highlight.js/styles/github-dark.css';
+
+export function getStaticPaths() {
+  return posts.map((post, i) => ({
+    params: { path: post.permalink.slice(1, -1) },
+    props: { post, previous: posts[i+1], next: posts[i-1] },
+  }));
+}
+interface Props { post: Post; previous?: Post; next?: Post }
+const { post, previous, next } = Astro.props;
+const more = posts.filter(p => ![post, previous, next].some(item => item?.permalink === p.permalink))
+  .sort((a, b) => Number(b.tags.some(t => post.tags.includes(t))) - Number(a.tags.some(t => post.tags.includes(t)))).slice(0,3);
+const share = encodeURIComponent(new URL(post.permalink, Astro.site).href);
+const format = (date: string) => dateLabel(date, {dateStyle:'long'});
+---
+<Site title={post.title} description={post.description} noindex={post.noindex} post={post}>
+  <article class:list={['essay', { outlined: post.headings.length }]} data-pagefind-body={!post.noindex || undefined}>
+    <header>
+      <h1 id="page-title" class="page__title" data-pagefind-meta="title">{post.title}</h1>
+      <div class="byline" data-pagefind-ignore>
+        <a href="/year-archive/">Blog</a>
+        <time datetime={post.date}>{format(post.date)}</time>
+        <span>{post.minutes} min read</span>
+      </div>
+    </header>
+    {post.headings.length > 0 && <details class="outline" id="table-of-contents" data-pagefind-ignore>
+      <summary>On this page</summary>
+      <nav aria-label="On this page">
+        <ul>{post.headings.map(h => <li class:list={{sub: h.level > 2}}><a href={'#' + h.id}>{h.title}</a></li>)}</ul>
+      </nav>
+    </details>}
+    <div class="page__content" set:html={post.html} />
+    <footer class="page__meta" data-pagefind-ignore>
+      {post.last_modified_at && <p>Updated <time datetime={post.last_modified_at}>{format(post.last_modified_at)}</time></p>}
+      <div class="text-links">
+        {post.categories.map(c => <a href={'/categories/#'+slug(c)}>{c}</a>)}
+        {post.tags.map(t => <a href={'/tags/#'+slug(t)}>#{t}</a>)}
+      </div>
+      <nav class="text-links share-links" aria-label="Share this post">
+        Share on
+        <a href={'https://twitter.com/intent/tweet?text='+encodeURIComponent(post.title)+'&url='+share}>X</a>
+        <a href={'https://www.facebook.com/sharer/sharer.php?u='+share}>Facebook</a>
+        <a href={'https://www.linkedin.com/sharing/share-offsite/?url='+share}>LinkedIn</a>
+      </nav>
+      <nav class="adjacent" aria-label="Adjacent posts">
+        {previous && <a href={previous.permalink} rel="prev"><span>Previous</span>{previous.title}</a>}
+        {next && <a href={next.permalink} rel="next"><span>Next</span>{next.title}</a>}
+      </nav>
+      <section id="giscus-comments">
+        <script is:inline async src="https://giscus.app/client.js" data-repo="dongdongbh/dongdongbh.github.io"
+          data-repo-id="MDEwOlJlcG9zaXRvcnkxMTk4NDU3OTE=" data-category="Announcements"
+          data-category-id="DIC_kwDOBySzn84C1eS1" data-mapping="pathname" data-reactions-enabled="1"
+          data-loading="lazy" data-theme="preferred_color_scheme" crossorigin="anonymous"></script>
+      </section>
+      <section class="more-writing">
+        <h2>More writing</h2>
+        <PostList posts={more}/>
+        <a href="/year-archive/">All posts</a>
+      </section>
+    </footer>
+  </article>
+</Site>
+<script>
+  const outline = document.querySelector<HTMLDetailsElement>('.outline');
+  if (outline) {
+    const wide = matchMedia('(min-width: 68rem)');
+    const adapt = () => { outline.open = wide.matches || location.hash === '#table-of-contents'; };
+    adapt();
+    wide.addEventListener('change', adapt);
+  }
+  for (const code of document.querySelectorAll<HTMLElement>('pre > code')) {
+    if (!navigator.clipboard) break;
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'copy-code-button';
+    copy.textContent = 'Copy';
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        copy.textContent = 'Copied';
+      } catch {
+        copy.textContent = 'Select code to copy';
+      }
+      setTimeout(() => copy.textContent = 'Copy', 2000);
+    };
+    code.before(copy);
+  }
+</script>
