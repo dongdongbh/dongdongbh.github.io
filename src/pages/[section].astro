@@ -35,12 +35,6 @@ const indexed = section === 'About' || section === 'projects';
         {page.headings.map(h => <a href={'#'+h.id}>{h.title}</a>)}
       </nav>}
     </header>}
-    {section === 'terms' && page && (
-      <details id="table-of-contents">
-        <summary>On this page</summary>
-        <ul>{page.headings.map(h => <li><a href={'#'+h.id}>{h.title}</a></li>)}</ul>
-      </details>
-    )}
     {page && <div class:list={{'page__content': !cv}} set:html={page.html} />}
     {blog && <>
       <nav class="text-links" aria-label="Browse posts">
