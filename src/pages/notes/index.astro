@@ -1,0 +1,22 @@
+---
+import Site from '../../components/Site.astro';
+import PostList from '../../components/PostList.astro';
+import { notes } from '../../content';
+import '../../styles/writing.css';
+
+const topics = ['Remote access', 'Linux', 'Machine learning'];
+const unknown = notes.find(n => !topics.includes(n.topic ?? ''));
+if (unknown) throw new Error('Unknown note topic in ' + unknown.permalink);
+---
+<Site title="Technical notes" description="Short technical notes by Dongda Li on SSH, remote Jupyter, Linux commands, CUDA, Python environments and Monte Carlo tree search.">
+  <div class="archive blog-index">
+    <header>
+      <h1 id="page-title" class="page__title">Notes</h1>
+      <p>Short commands and explanations I keep for reference. I wrote them in 2018 and 2019, so check versions before you copy a command. Longer guides are in the <a href="/year-archive/">blog</a>.</p>
+    </header>
+    {topics.map(topic => <section class="blog-year">
+      <h2>{topic}</h2>
+      <PostList posts={notes.filter(n => n.topic === topic)} summaries dates={{ year: 'numeric' }} />
+    </section>)}
+  </div>
+</Site>

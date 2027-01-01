@@ -1,19 +1,20 @@
 ---
 import Site from '../components/Site.astro';
 import PostList from '../components/PostList.astro';
-import { posts, dateLabel, slug, type Post } from '../content';
+import { posts, notes, dateLabel, slug, type Post } from '../content';
 import '../styles/writing.css';
 import 'highlight.js/styles/github-dark.css';
 
 export function getStaticPaths() {
-  return posts.map((post, i) => ({
+  return [posts, notes].flatMap(list => list.map((post, i) => ({
     params: { path: post.permalink.slice(1, -1) },
-    props: { post, previous: posts[i+1], next: posts[i-1] },
-  }));
+    props: { post, previous: list === posts ? posts[i+1] : undefined, next: list === posts ? posts[i-1] : undefined },
+  })));
 }
 interface Props { post: Post; previous?: Post; next?: Post }
 const { post, previous, next } = Astro.props;
-const more = posts.filter(p => ![post, previous, next].some(item => item?.permalink === p.permalink))
+const note = Boolean(post.topic);
+const more = note ? notes.filter(n => n !== post && n.topic === post.topic) : posts.filter(p => ![post, previous, next].some(item => item?.permalink === p.permalink))
   .sort((a, b) => Number(b.tags.some(t => post.tags.includes(t))) - Number(a.tags.some(t => post.tags.includes(t)))).slice(0,3);
 const share = encodeURIComponent(new URL(post.permalink, Astro.site).href);
 const format = (date: string) => dateLabel(date, {dateStyle:'long'});
@@ -23,7 +24,7 @@ const format = (date: string) => dateLabel(date, {dateStyle:'long'});
     <header>
       <h1 id="page-title" class="page__title" data-pagefind-meta="title">{post.title}</h1>
       <div class="byline" data-pagefind-ignore>
-        <a href="/year-archive/">Blog</a>
+        <a href={note ? '/notes/' : '/year-archive/'}>{note ? 'Notes' : 'Blog'}</a>
         <time datetime={post.date}>{format(post.date)}</time>
         <span>{post.minutes} min read</span>
       </div>
@@ -37,6 +38,7 @@ const format = (date: string) => dateLabel(date, {dateStyle:'long'});
     <div class="page__content" set:html={post.html} />
     <footer class="page__meta" data-pagefind-ignore>
       {post.last_modified_at && <p>Updated <time datetime={post.last_modified_at}>{format(post.last_modified_at)}</time></p>}
+      {!note && <>
       <div class="text-links">
         {post.categories.map(c => <a href={'/categories/#'+slug(c)}>{c}</a>)}
         {post.tags.map(t => <a href={'/tags/#'+slug(t)}>#{t}</a>)}
@@ -57,10 +59,11 @@ const format = (date: string) => dateLabel(date, {dateStyle:'long'});
           data-category-id="DIC_kwDOBySzn84C1eS1" data-mapping="pathname" data-reactions-enabled="1"
           data-loading="lazy" data-theme="preferred_color_scheme" crossorigin="anonymous"></script>
       </section>
+      </>}
       <section class="more-writing">
-        <h2>More writing</h2>
+        <h2>{note ? 'Related notes' : 'More writing'}</h2>
         <PostList posts={more}/>
-        <a href="/year-archive/">All posts</a>
+        <a href={note ? '/notes/' : '/year-archive/'}>{note ? 'All notes' : 'All posts'}</a>
       </section>
     </footer>
   </article>

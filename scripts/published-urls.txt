@@ -52,3 +52,14 @@
 /.well-known/org.flathub.VerifiedApps.txt
 /robots.txt
 /favicon.ico
+/notes/
+/notes/colored-shell-prompt/
+/notes/cuda-headless-server/
+/notes/linux-archives/
+/notes/linux-git-fixes/
+/notes/monte-carlo-tree-search/
+/notes/python-environments/
+/notes/remote-jupyter-tensorboard/
+/notes/screen-recording-ffmpeg/
+/notes/ssh-jump-host/
+/notes/tmux/

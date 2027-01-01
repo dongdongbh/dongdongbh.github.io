@@ -6,6 +6,7 @@ Astro builds this personal site as static HTML. `README.md` is the full referenc
 - `src/pages/index.astro`: homepage introduction, selected work and updates.
 - `src/content/*.md`: About, CV, Projects and Privacy pages.
 - `src/posts/YYYY-MM-DD-name.md`: blog posts. Dot-prefixed files are drafts and are not built.
+- `src/notes/*.md`: short reference notes, grouped by `topic` at `/notes/`.
 - `src/content.ts`: front matter schema, Markdown rendering and archive lists.
 - `src/components/Site.astro`: shared layout, metadata, structured data, navigation and footer.
 - `src/styles/`: `site.css` (shared), `cv.css` (CV) and `writing.css` (posts and archives).

@@ -1,11 +1,11 @@
 ---
 import { dateLabel, type Post } from '../content';
-interface Props { posts: Post[]; summaries?: boolean }
-const { posts, summaries } = Astro.props;
+interface Props { posts: Post[]; summaries?: boolean; dates?: Intl.DateTimeFormatOptions }
+const { posts, summaries, dates = summaries ? { month: 'short', day: 'numeric' } : { month: 'short', year: 'numeric' } } = Astro.props;
 ---
 <ul class="writing-list">
   {posts.map(post => <li>
-    <time datetime={post.date}>{dateLabel(post.date, summaries ? { month: 'short', day: 'numeric' } : { month: 'short', year: 'numeric' })}</time>
+    <time datetime={post.date}>{dateLabel(post.date, dates)}</time>
     <div><a href={post.permalink}>{post.title}</a>
       {summaries && <p>{post.description}</p>}
     </div>

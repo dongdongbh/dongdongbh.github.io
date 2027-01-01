@@ -9,6 +9,7 @@ const metadata = z.object({
   permalink: z.string().regex(/^\/[\w/-]+\/$/),
   description: z.string(),
   date: z.string().optional(),
+  topic: z.string().optional(),
   last_modified_at: z.string().optional(),
   categories: z.array(z.string()).nullish().transform(value => value ?? []),
   tags: z.array(z.string()).nullish().transform(value => value ?? []),
@@ -71,12 +72,15 @@ function read(source: string) {
 }
 
 const articles = import.meta.glob<string>('./posts/[0-9]*.md', { query: '?raw', import: 'default', eager: true });
+const noteFiles = import.meta.glob<string>('./notes/*.md', { query: '?raw', import: 'default', eager: true });
 const pages = import.meta.glob<string>('./content/*.md', { query: '?raw', import: 'default', eager: true });
-export const posts = Object.values(articles).map(source => {
+const dated = (files: Record<string, string>) => Object.values(files).map(source => {
   const entry = read(source);
   if (!entry.date || !Number.isFinite(Date.parse(entry.date))) throw new Error('Invalid date for ' + entry.title);
   return { ...entry, date: entry.date };
 }).sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.permalink.localeCompare(b.permalink));
+export const posts = dated(articles);
+export const notes = dated(noteFiles);
 export type Post = typeof posts[number];
 export const profiles = Object.values(pages).map(read);
 export const pageSize = 10;
