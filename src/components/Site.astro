@@ -1,6 +1,7 @@
 ---
 import type { Post } from '../content';
 import Search from './Search.astro';
+import CvDialog from './CvDialog.astro';
 import '../styles/site.css';
 import mathStyles from 'katex/dist/katex.min.css?url';
 
@@ -93,6 +94,21 @@ const nav = [['Research','/#research'],['Projects','/projects/'],['About','/Abou
       </nav>
       &copy; 2019–{new Date().getFullYear()} Dongda Li
     </footer>
+    {profile && <CvDialog />}
+    <script>
+      // Safari has no closedby support, so close dialogs when a click starts and ends outside them.
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e: PointerEvent, dialog: HTMLDialogElement) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog[closedby="any"]')) {
+          let pressed = false;
+          dialog.addEventListener('pointerdown', e => { pressed = outside(e, dialog); });
+          dialog.addEventListener('pointerup', e => { if (pressed && outside(e, dialog)) dialog.close(); });
+        }
+      }
+    </script>
     <script is:inline>
       if (location.hostname === 'dongdongbh.tech') {
         const tag = document.createElement('script');

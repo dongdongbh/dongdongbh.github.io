@@ -1,0 +1,38 @@
+---
+import CvPreview from './CvPreview.astro';
+---
+<dialog id="cv-dialog" aria-label="CV preview" closedby="any">
+  <CvPreview lazy>
+    <form method="dialog"><button autofocus>Close</button></form>
+  </CvPreview>
+</dialog>
+<script>
+  // Links keep their address, so new tabs, sharing and pages without JavaScript still work.
+  const dialog = document.querySelector<HTMLDialogElement>('#cv-dialog')!;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="/cv/pdf/"]')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+    });
+  }
+</script>
+<style>
+  dialog {
+    width: min(54rem, 94%);
+    max-height: 94dvh;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  dialog[open] { display: flex; flex-direction: column; }
+  dialog:modal, dialog::backdrop { overscroll-behavior: contain; }
+  dialog::backdrop { overflow: hidden; background: #0d22278c; }
+  dialog :global(.actions) { padding: .9rem 1.25rem; border-bottom: 1px solid var(--line); }
+  dialog :global(.pages) { padding: 1.25rem; overflow-y: auto; overscroll-behavior: contain; }
+  form { margin-inline-start: auto; }
+  button { min-height: 44px; font-weight: 550; }
+</style>

@@ -1,0 +1,33 @@
+---
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
+
+interface Props { lazy?: boolean }
+const { lazy } = Astro.props;
+const file = '/assets/pdf/Dongda-Li-CV.pdf';
+const hash = createHash('sha256').update(readFileSync('public' + file)).digest('hex').slice(0, 8);
+const pages = readdirSync('public/assets/images/cv').filter(name => name.startsWith(hash + '-')).sort();
+if (!pages.length) throw new Error('The CV preview is out of date. Run scripts/cv-preview.sh.');
+const href = file + '?v=' + hash;
+---
+<div class="actions text-links">
+  <a class="download" href={href} download="Dongda-Li-CV.pdf">Download PDF</a>
+  <a href={href}>Open PDF</a>
+  {Astro.url.pathname !== '/cv/' && <a href="/cv/">Read as a web page</a>}
+  <slot />
+</div>
+<div class="pages">
+  {pages.map((name, i) => <img src={'/assets/images/cv/' + name} width="1654" height="2339"
+    loading={lazy || i ? 'lazy' : undefined} fetchpriority={lazy || i ? undefined : 'high'}
+    alt={`Page ${i + 1} of ${pages.length} of the CV. The web page version has the full text.`} />)}
+</div>
+<style>
+  .download {
+    padding: .6rem 1.1rem;
+    border-radius: 8px;
+    background: var(--link);
+    color: var(--paper);
+  }
+  img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+  img + img { margin-top: 1.5rem; }
+</style>
