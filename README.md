@@ -46,3 +46,9 @@ The hook builds a fresh checkout, skips superseded revisions and syncs only afte
 cd /srv/git/website.git
 printf '%s %s refs/heads/master\n' HEAD "$(git rev-parse refs/heads/master)" | hooks/post-receive
 ```
+
+## License
+
+The [MIT License](LICENSE) covers the website source code, including the Astro templates, scripts and styles. It does not grant rights to the blog posts, personal profile, CV, research papers, images, videos or other editorial content. Those rights remain with their respective owners.
+
+Third-party materials retain their own licenses. See the [historical theme notices](docs/minimal-mistakes-license.txt) and the font licenses for [Newsreader](public/assets/fonts/newsreader-LICENSE.txt) and [Public Sans](public/assets/fonts/public-sans-LICENSE.txt).
