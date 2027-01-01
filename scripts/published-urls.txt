@@ -35,7 +35,6 @@
 /linux-tricks/
 /markup/file-transport/
 /markup/link-tty-port-on-linux/
-/markup/markup-html-tags-and-formatting/
 /markup/ssh-usage/
 /page-archive/
 /page2/
