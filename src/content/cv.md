@@ -3,7 +3,7 @@ title: "VLM & Multimodal AI Researcher"
 permalink: /cv/
 description: "Dongda Li is a PhD researcher at Syracuse University working on vision-language models, multimodal robustness, and embodied AI evaluation."
 date: 2023-08-01T11:48:41-04:00
-last_modified_at: 2026-12-31T12:00:00-05:00
+last_modified_at: 2027-01-01T12:00:00-05:00
 ---
 
 <div class="cv-page">
@@ -40,6 +40,8 @@ last_modified_at: 2026-12-31T12:00:00-05:00
 <li>Multimodal Robustness</li>
 <li>Compositional Reasoning</li>
 <li>Embodied AI Evaluation</li>
+<li>Efficient Long-Context Language Models</li>
+<li>Evaluation Methodology for Machine Learning</li>
 <li>Reinforcement Learning</li>
 <li>Autonomous Systems</li>
 </ul>
@@ -82,6 +84,13 @@ I study how multimodal models represent and use compositional information, parti
 
 I also study the reliability of automatic robot-policy evaluators, including reward models, VLM judges, and multimodal scoring systems. This work evaluates automatic methods on **5,106 real-robot episodes** against **3,284 double-blind human comparisons**, with an emphasis on human-ranking agreement, uncertainty, implementation sensitivity, and reproducibility.
 
+### Other Current Work
+
+- Efficient key-value cache compression for long-context language models.
+- Spatial reasoning in vision-language models.
+- Honest evaluation and benchmark design for machine learning.
+- Priors for federated learning.
+
 <span id="publications-and-manuscripts"></span>
 
 ## Publications
@@ -113,20 +122,20 @@ I founded Mindwtr and own its product and engineering direction end to end. It i
 
 <div class="cv-entry">
 <div>
-<h3>Goertek Inc.</h3>
-<p><strong>Robotics Engineer</strong> &middot; Algorithm Group, R&amp;D<br>
-Robotic perception and control, SLAM, motion planning, navigation, and trajectory planning.</p>
-</div>
-<p class="cv-entry__meta">September 2022 - July 2023<br>Shanghai, China</p>
-</div>
-
-<div class="cv-entry">
-<div>
 <h3>Syracuse University</h3>
 <p><strong>Teaching Assistant</strong><br>
 CPS 181 Introduction to Computing; CIS 454 Software Implementation; CIS 675 Design and Analysis of Algorithms.</p>
 </div>
 <p class="cv-entry__meta">August 2023 - present</p>
+</div>
+
+<div class="cv-entry">
+<div>
+<h3>Goertek Inc.</h3>
+<p><strong>Robotics Engineer</strong> &middot; Algorithm Group, R&amp;D<br>
+Robotic perception and control, SLAM, motion planning, navigation, and trajectory planning.</p>
+</div>
+<p class="cv-entry__meta">September 2022 - July 2023<br>Shanghai, China</p>
 </div>
 
 <div class="cv-entry">
