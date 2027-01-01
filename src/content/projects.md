@@ -18,7 +18,7 @@ A robot evaluator can rank policies well and still recommend the wrong one. Sene
 
 I wanted one place to capture an idea on my phone, organize it on a laptop and keep working offline. I founded Mindwtr to bring the Getting Things Done (GTD) workflow to desktop, mobile and web. More than 30,000 people use it.
 
-[Website](https://mindwtr.app/) · [GitHub](https://github.com/dongdongbh/Mindwtr) · [Download](https://mindwtr.app/#download) · [Why I built it](/blog/mindwtr/) · [Syracuse University feature](https://ecs.syracuse.edu/stories/phd-students-winter-break-project-grows-into-global-productivity-app)
+[Website](https://mindwtr.app/) · [GitHub](https://github.com/dongdongbh/Mindwtr) · [Download](https://mindwtr.app/#download) · [Why I built it](/blog/mindwtr/) · [Featured by Syracuse University](https://ecs.syracuse.edu/stories/phd-students-winter-break-project-grows-into-global-productivity-app)
 
 ## Recurrent Conditional Query Learning {#rcql}
 
