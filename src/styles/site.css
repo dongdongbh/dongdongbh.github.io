@@ -115,12 +115,6 @@ a:hover { text-decoration: underline; }
   gap: 6%;
   padding-block: 4.4rem;
   h1 { margin: 0; font-size: clamp(3rem, calc(2rem + 3vw), 4.6rem); }
-  h1 span {
-    font: 400 .46em/1.2 serif;
-    letter-spacing: .045em;
-    color: var(--muted);
-    white-space: nowrap;
-  }
   .role { margin: .25rem 0 1.25rem; color: var(--link); font-size: 1.28rem; font-weight: 550; }
   p { max-width: 61ch; margin: 0 0 .75rem; }
   nav { margin-top: 1.25rem; }
