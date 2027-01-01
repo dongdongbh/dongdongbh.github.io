@@ -34,9 +34,9 @@ Keep the site clear, simple, and understated.
 
 ## Evidence on Hand
 
-- _pages/cv.md and assets/pdf/Dongda-Li-CV.pdf document research and experience.
-- _pages/about.md links to professional profiles and Mindwtr.
-- _posts/ contains the blog archive.
+- src/content/cv.md and public/assets/pdf/Dongda-Li-CV.pdf document research and experience.
+- src/content/about.md links to professional profiles and Mindwtr.
+- src/posts/ contains the blog archive.
 
 ## Product Principles
 

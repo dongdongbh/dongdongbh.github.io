@@ -1,19 +1,41 @@
 # Repository Guidelines
 
-## Project Structure & Module Organization
-Content lives under `_pages` and `_posts` (Markdown with YAML front matter) while shared snippets reside in `_includes` and layouts in `_layouts`. Styles extend Minimal Mistakes via `_sass` and `assets/css`, and custom scripts live in `assets/js`. Data-driven sections (navigation, profiles) pull from `_data/*.yml`. Static resources such as favicons and verification files stay in the repo root; avoid mixing generated `_site` output into version control.
+Astro builds this personal site as static HTML. `README.md` is the full reference for content rules and deployment. `PRODUCT.md` describes the audience and positioning.
 
-## Build, Test, and Development Commands
-Install Ruby gems with `bundle install` and JS tooling with `npm install`. Use `bundle exec jekyll serve --livereload` for local previews, which watches Markdown, HTML, SCSS, and data files. Run `bundle exec jekyll build` before deploying to ensure production parity. Minify and banner scripts with `npm run build:js`; use `npm run watch:js` while iterating on `assets/js`. When assets change, commit the resulting `assets/js/main.min.js` alongside the sources.
+## Project Structure
+- `src/pages/index.astro`: homepage introduction, selected work and updates.
+- `src/content/*.md`: About, CV, Projects and Privacy pages.
+- `src/posts/YYYY-MM-DD-name.md`: blog posts. Dot-prefixed files are drafts and are not built.
+- `src/content.ts`: front matter schema, Markdown rendering and archive lists.
+- `src/components/Site.astro`: shared layout, metadata, structured data, navigation and footer.
+- `src/styles/`: `site.css` (shared), `cv.css` (CV) and `writing.css` (posts and archives).
+- `public/`: files served unchanged, including images, fonts, PDFs and verification files.
+- `scripts/`: SEO and link checks, the published URL list and the server deploy hook.
 
-## Coding Style & Naming Conventions
-Follow Kramdown-flavored Markdown, keeping titles in sentence case and permalinks derived from filenames (e.g., `_posts/2024-05-10-new-feature.md`). Front matter keys should mirror existing posts (`title`, `excerpt`, `categories`, `tags`, `toc`). Prefer two-space indentation in HTML/SCSS and const/let-only JavaScript. Keep SCSS partials prefixed with `_` and snake_case data keys to stay compatible with Liquid includes.
+Do not commit `dist/`, `.astro/` or `node_modules/`.
 
-## Testing Guidelines
-This site lacks a formal test suite, so rely on runtime checks. Run `bundle exec jekyll doctor` to catch config drift and `bundle exec jekyll build --trace` before pushing to ensure clean generation. Optional link validation can be done via `bundle exec htmlproofer ./_site --disable-external`. Document manual verifications (hero images, navigation) in your PR description.
+## Commands
+Use the Node version in `.node-version`, npm and Python 3.11 or newer.
 
-## Commit & Pull Request Guidelines
-Write commits in the imperative mood (`Add hero image`) and group unrelated work separately to keep history clean; glance at `git log --oneline` for local examples. Every PR should summarize user-facing changes, note any config edits (`_config.yml`, `_data/*.yml`), and link related issues. Include before/after screenshots for visual tweaks and confirm local `jekyll build` success. Request review when the branch is rebased on main and checks pass.
+- `npm ci`: install dependencies.
+- `npm run dev`: start the development server. Search does not work here.
+- `npm run check`: check types.
+- `npm run build`: build `dist/`, index search with Pagefind and run `scripts/check-seo.py`.
+- `npm run preview`: serve the last build at `localhost`. Rebuild first to see new changes.
 
-## Configuration & Deployment Tips
-Keep `_config.yml` authoritative—mirror any per-environment overrides via `_config.dev.yml` if needed and run `bundle exec jekyll serve --config _config.yml,_config.dev.yml`. Secrets (API tokens, Staticman keys) must live outside the repo; reference them via environment variables. Update `staticman.yml` only when coordinating with backend changes, and verify metadata such as `google*.html` files remain untouched to preserve site verification.
+## Content Rules
+- Give each post a `title`, a unique `description`, an ISO `date` with time zone and a `permalink` with leading and trailing slashes. Set `math: true` only for TeX.
+- Keep published permalinks and heading anchors unchanged, because other pages link to them. Add new paths to `scripts/published-urls.txt`.
+- Keep `src/content/cv.md` and `public/assets/pdf/Dongda-Li-CV.pdf` in sync. When the PDF changes, update its `?v=` value in the homepage, About and CV links.
+- Label ongoing research, preprints and published papers accurately. Do not add claims that the CV does not support.
+- Keep the role line the same in `src/pages/index.astro` and the default share image, `public/assets/images/og-default.png` (1200×630).
+
+## Style
+Use two-space indentation, native CSS and TypeScript. Reuse the color and font variables in `site.css`. Check light and dark mode, and phone widths down to 320px. Keep the design simple and avoid new dependencies.
+
+## Before Publishing
+Run `npm run check` and `npm run build`. Both must pass. For visual changes, look at the affected pages in a browser.
+
+Write commit subjects in the imperative mood (`Add hero image`) and keep unrelated work in separate commits. A push to `master` deploys the site: `origin` through GitHub Pages and `server` through `scripts/post-receive`. The `all` remote pushes to both.
+
+Keep secrets out of the repository. Do not change the `google*.html` and `baidu_verify_*.html` verification files.
