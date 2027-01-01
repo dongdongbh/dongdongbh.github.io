@@ -3,7 +3,7 @@ import Site from '../components/Site.astro';
 
 // Keep previously published URLs working.
 export const getStaticPaths = () => [
-  { params: { moved: 'terms' }, props: { to: '/#footer', name: 'Analytics notice' } },
+  { params: { moved: 'terms' }, props: { to: '/', name: 'Dongda Li’s homepage' } },
   { params: { moved: 'tag-archive' }, props: { to: '/tags/', name: 'Posts by tag' } },
   { params: { moved: 'collection-archive' }, props: { to: '/year-archive/', name: 'Blog' } },
   { params: { moved: 'page-archive' }, props: { to: '/sitemap/', name: 'Sitemap' } },
