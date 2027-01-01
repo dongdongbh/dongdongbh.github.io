@@ -21,7 +21,7 @@ Before my PhD, I worked on navigation and control for aircraft and robots, then 
 
 I earned a BE in Automation at Xi’an University of Technology in 2015. I’m pursuing a PhD in Computer & Information Science & Engineering at Syracuse University, advised by [Senem Velipasalar](https://ecs.syracuse.edu/faculty-staff/senem-velipasalar).
 
-[Research funding](/cv/#research-funding-and-computing-allocations) · [Reviewing and awards](/cv/#service-and-awards) · [Full CV (PDF)](/assets/pdf/Dongda-Li-CV.pdf)
+[Research funding](/cv/#research-funding-and-computing-allocations) · [Reviewing and awards](/cv/#service-and-awards) · [Full CV (PDF)](/assets/pdf/Dongda-Li-CV.pdf?v=b34a48ed)
 
 ## Contact
 

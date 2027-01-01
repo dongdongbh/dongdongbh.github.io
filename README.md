@@ -27,7 +27,7 @@ The build checks internal links and fragments, existing URLs, the feed, sitemap,
 - Use `tags` and `categories` for grouping. Set `math: true` for TeX. KaTeX builds typeset HTML and accessible MathML. Only math posts load the local KaTeX stylesheet and fonts. Use fenced code blocks with a language for syntax highlighting. Add `{#stable-id}` to a heading to preserve its fragment when renaming it.
 - Edit `src/pages/index.astro` for the introduction, selected work and news. Profile and project content lives in `src/content/`. Selection Regret and RCQL publish from `docs/` in their own repositories. Keep the redirect in `src/pages/projects/` for existing links.
 - Only trusted repository Markdown may contain HTML. Store public assets in `public/`, including verification files under their original names. Add published paths to `scripts/published-urls.txt`.
-- Keep the online CV and `public/assets/pdf/Dongda-Li-CV.pdf` in sync when updating the downloadable document.
+- Keep the online CV and `public/assets/pdf/Dongda-Li-CV.pdf` in sync when updating the downloadable document. Refresh the `?v=` value in the homepage, About and CV download links with the first eight characters of the PDF SHA-256 hash.
 
 ## Deployment
 

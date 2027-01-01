@@ -18,7 +18,7 @@ last_modified_at: 2026-12-31T12:00:00-05:00
 <a href="https://scholar.google.com/citations?user=rIFpsA0AAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a>
 <a href="https://github.com/dongdongbh">GitHub</a>
 <a href="https://www.linkedin.com/in/dongda-li-509334247/">LinkedIn</a>
-<a href="/assets/pdf/Dongda-Li-CV.pdf?v=7046e4c2">Download CV</a>
+<a href="/assets/pdf/Dongda-Li-CV.pdf?v=b34a48ed">Download CV</a>
 </nav>
 </div>
 <img class="cv-hero__portrait" src="/assets/images/profile.jpg" alt="Portrait of Dongda Li">
