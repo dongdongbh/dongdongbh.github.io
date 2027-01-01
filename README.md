@@ -25,7 +25,7 @@ The build checks internal links and fragments, existing URLs, the feed, sitemap,
 
 - Add dated Markdown files to `src/posts/`. Dot-prefixed drafts are excluded. Use a title, description, ISO date with time zone and an explicit permalink with leading and trailing slashes. Keep existing paths and capitalization unchanged.
 - Use `tags` and `categories` for grouping. Set `math: true` for TeX. KaTeX builds typeset HTML and accessible MathML. Only math posts load the local KaTeX stylesheet and fonts. Use fenced code blocks with a language for syntax highlighting. Add `{#stable-id}` to a heading to preserve its fragment when renaming it.
-- Edit `src/pages/index.astro` for the introduction, selected work and news. Profile and project content lives in `src/content/`. The Selection Regret project has its own page in `src/pages/projects/`.
+- Edit `src/pages/index.astro` for the introduction, selected work and news. Profile and project content lives in `src/content/`. Selection Regret and RCQL publish from `docs/` in their own repositories. Keep the redirect in `src/pages/projects/` for existing links.
 - Only trusted repository Markdown may contain HTML. Store public assets in `public/`, including verification files under their original names. Add published paths to `scripts/published-urls.txt`.
 - Keep the online CV and `public/assets/pdf/Dongda-Li-CV.pdf` in sync when updating the downloadable document.
 

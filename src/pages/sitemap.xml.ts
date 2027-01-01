@@ -4,7 +4,7 @@ import { posts, profiles, paginated } from '../content';
 
 export const GET: APIRoute = ({site}) => {
   const paths = [
-    '/', '/projects/selection-regret/', ...paginated,
+    '/', ...paginated,
     ...[...posts,...profiles].filter(p => !p.noindex).map(p => p.permalink),
     ...readdirSync('public/assets/pdf').filter(f => f.endsWith('.pdf')).map(f => '/assets/pdf/'+encodeURIComponent(f)),
   ];

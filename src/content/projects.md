@@ -10,7 +10,7 @@ description: "Selected work by Dongda Li in robot evaluation, open-source softwa
 
 A robot evaluator can rank policies well and still recommend the wrong one. Senem Velipasalar and I studied what that decision costs on two real-robot benchmarks. We released the evaluation code, human reference rankings and analysis outputs.
 
-[Project page](/projects/selection-regret/) · [Paper](https://arxiv.org/html/2612.47170v1) · [PDF](https://arxiv.org/pdf/2612.47170) · [GitHub](https://github.com/dongdongbh/selection-regret)
+[Project page](https://dongdongbh.github.io/selection-regret/) · [Paper](https://arxiv.org/html/2612.47170v1) · [PDF](https://arxiv.org/pdf/2612.47170) · [GitHub](https://github.com/dongdongbh/selection-regret) · [Data](https://github.com/dongdongbh/selection-regret/blob/main/DATA.md)
 
 ## Mindwtr
 
@@ -28,7 +28,7 @@ Packing a box involves several dependent decisions. Our model uses past placemen
 
 Dongda Li, Zhaoquan Gu, Yuexuan Wang, Changwei Ren and Francis C. M. Lau
 
-[Paper](https://www.sciencedirect.com/science/article/pii/S095070512100945X) · [GitHub](https://github.com/dongdongbh/RCQL)
+[Project page](https://dongdongbh.github.io/RCQL/) · [Paper](https://www.sciencedirect.com/science/article/pii/S095070512100945X) · [GitHub](https://github.com/dongdongbh/RCQL)
 
 ## Autonomous flight and robotics {#mbzirc}
 

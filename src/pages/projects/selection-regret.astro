@@ -1,53 +1,8 @@
 ---
 import Site from '../../components/Site.astro';
+const project = 'https://dongdongbh.github.io/selection-regret/';
 ---
-<Site title="Selection Regret: Validating Automatic Evaluators for Robot Policies"
-  description="How much does a robot evaluator’s choice cost? A decision-level audit by Dongda Li and Senem Velipasalar, with paper, code and data.">
-  <article class="archive study" data-pagefind-body>
-    <header>
-      <h1 class="page__title">Selection Regret: Validating Automatic Evaluators for Robot Policies</h1>
-      <p>Dongda Li and Senem Velipasalar · Syracuse University<br/>arXiv preprint · December 2026</p>
-      <nav class="text-links" aria-label="Paper and resources">
-        <a href="https://arxiv.org/html/2612.47170v1">Read paper</a>
-        <a href="https://arxiv.org/pdf/2612.47170">PDF</a>
-        <a href="https://arxiv.org/abs/2612.47170">arXiv</a>
-        <a href="https://github.com/dongdongbh/selection-regret">GitHub · code and data</a>
-      </nav>
-    </header>
-    <div>
-      <h2>What does a wrong choice cost?</h2>
-      <p>Imagine choosing one policy to run on a robot. An evaluator can get most of the ranking right and still pick a poor policy. We measure the gap between its choice and the best policy according to a human reference. We call this gap <em>selection regret</em>.</p>
-      <figure>
-        <figcaption>Success points lost by the selected policy on ArmnetBench</figcaption>
-        {[
-          ['Qwen2.5-VL-72B', 0], ['RoboReward-4B', 12.5], ['Shorter clip heuristic', 18.2],
-        ].map(([label, cost]) => <div class="measurement">
-          <span>{label}</span><div><b style={{width: Number(cost)*5+'%'}}></b></div><strong>{cost}</strong>
-        </div>)}
-        <small>Lower is better. <a href="https://arxiv.org/html/2612.47170v1">See Figure 1 in the paper for uncertainty intervals</a></small>
-      </figure>
-      <p>On ArmnetBench, the two models had overlapping rank-correlation intervals. One chose the reference winner. The other chose a policy 12.5 success points behind it.</p>
-      <h2>Who defines the winner?</h2>
-      <p>On RoboArena, we studied 5,106 real-robot episodes and 3,284 double-blind comparisons. The reference ranking itself can change when we change whose preferences count. The audit reports uncertainty in both the ranking and the cost of the choice.</p>
-      <p><a href="/projects/">All projects</a> · <a href="/cv/#publications">Publications</a></p>
-    </div>
-  </article>
+<Site title="Selection Regret" description="The Selection Regret project has moved to GitHub Pages." noindex>
+  <meta slot="head" http-equiv="refresh" content={`0; url=${project}`} />
+  <p>Continue to the <a href={project}>Selection Regret project page</a>.</p>
 </Site>
-<style>
-  @media (min-width: 68rem) {
-    :global(#main) > .study {
-      max-width: 75rem;
-      display: grid;
-      grid-template-columns: 36% minmax(0, 1fr);
-      gap: 7%;
-    }
-    .study > div > h2:first-child { margin-top: 0; }
-  }
-  figure { padding-block: 1.5rem; border-block: 1px solid var(--line); }
-  figcaption { font-weight: 650; margin-bottom: 1rem; }
-  .measurement { display: grid; grid-template-columns: 36% 1fr 3rem; gap: .7rem; align-items: center; font-size: .94rem; padding-block: .4rem; }
-  .measurement div { background: var(--line); }
-  b { display: block; height: .75rem; background: var(--link); }
-  strong { text-align: end; font-variant-numeric: tabular-nums; }
-  small { display: block; margin-top: 1rem; }
-</style>
