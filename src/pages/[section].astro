@@ -60,7 +60,7 @@ const indexed = section === 'About' || section === 'projects';
         <h2>{g.name}</h2><PostList posts={g.posts}/><a href="#page-title">Back to top</a>
       </section>)}
     </>}
-    {['sitemap','page-archive','archive-layout-with-content'].includes(section) && <>
+    {['sitemap','page-archive'].includes(section) && <>
       <h2>Pages</h2>
       <ul>
         <li><a href="/">Dongda Li</a></li>

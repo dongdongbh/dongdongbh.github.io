@@ -5,7 +5,6 @@
 /RL-courses/
 /RL-note/
 /UBC-RL/
-/archive-layout-with-content/
 /assets/pdf/DS_RL.pdf
 /assets/pdf/Dongda-Li-CV.pdf
 /assets/pdf/UBC.pdf
