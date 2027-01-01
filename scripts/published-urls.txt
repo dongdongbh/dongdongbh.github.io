@@ -63,3 +63,4 @@
 /notes/screen-recording-ffmpeg/
 /notes/ssh-jump-host/
 /notes/tmux/
+/cv/pdf/

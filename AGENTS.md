@@ -27,7 +27,7 @@ Use the Node version in `.node-version`, npm and Python 3.11 or newer.
 ## Content Rules
 - Give each post a `title`, a unique `description`, an ISO `date` with time zone and a `permalink` with leading and trailing slashes. Set `math: true` only for TeX.
 - Keep published permalinks and heading anchors unchanged, because other pages link to them. Add new paths to `scripts/published-urls.txt`.
-- Keep `src/content/cv.md` and `public/assets/pdf/Dongda-Li-CV.pdf` in sync. When the PDF changes, update its `?v=` value in the homepage, About and CV links.
+- Keep `src/content/cv.md` and `public/assets/pdf/Dongda-Li-CV.pdf` in sync. When the PDF changes, run `scripts/cv-preview.sh` to update the preview at `/cv/pdf/`.
 - Label ongoing research, preprints and published papers accurately. Do not add claims that the CV does not support.
 - Keep the role line the same in `src/pages/index.astro` and the default share image, `public/assets/images/og-default.png` (1200×630).
 

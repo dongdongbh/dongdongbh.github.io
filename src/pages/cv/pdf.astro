@@ -1,0 +1,36 @@
+---
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
+import Site from '../../components/Site.astro';
+
+const file = '/assets/pdf/Dongda-Li-CV.pdf';
+const hash = createHash('sha256').update(readFileSync('public' + file)).digest('hex').slice(0, 8);
+const pages = readdirSync('public/assets/images/cv').filter(name => name.startsWith(hash + '-')).sort();
+if (!pages.length) throw new Error('The CV preview is out of date. Run scripts/cv-preview.sh.');
+const href = file + '?v=' + hash;
+---
+<Site title="CV (PDF)" description="Preview and download the PDF version of Dongda Li’s CV." noindex>
+  <div class="archive pdf-preview">
+    <header>
+      <h1 id="page-title" class="page__title">CV (PDF)</h1>
+      <nav class="text-links" aria-label="CV formats">
+        <a class="download" href={href} download="Dongda-Li-CV.pdf">Download PDF</a>
+        <a href={href}>Open PDF</a>
+        <a href="/cv/">Read as a web page</a>
+      </nav>
+    </header>
+    {pages.map((name, i) => <img src={'/assets/images/cv/' + name} width="1654" height="2339"
+      loading={i ? 'lazy' : undefined} fetchpriority={i ? undefined : 'high'}
+      alt={`Page ${i + 1} of ${pages.length} of the CV. The web page version has the full text.`} />)}
+  </div>
+</Site>
+<style>
+  #main > .pdf-preview { max-width: 54rem; }
+  .download {
+    padding: .6rem 1.1rem;
+    border-radius: 8px;
+    background: var(--link);
+    color: var(--paper);
+  }
+  img { display: block; width: 100%; margin-top: 1.5rem; border: 1px solid var(--line); border-radius: 4px; }
+</style>
