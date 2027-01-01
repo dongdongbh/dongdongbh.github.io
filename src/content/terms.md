@@ -2,7 +2,7 @@
 description: "Privacy, analytics, cookies, and disclosure policies for Dongda Li's personal website."
 permalink: /terms/
 title: "Terms and Privacy Policy"
-last_modified_at: 2017-10-20T12:42:38-04:00
+last_modified_at: 2027-01-01T00:00:00-05:00
 ---
 
 ## Privacy Policy
@@ -34,7 +34,9 @@ If you wish to disable cookies, you may do so through your web browser options. 
 
 #### Google Analytics
 
-Google Analytics is a web analytics tool I use to help understand how visitors engage with this website. It reports website trends using cookies and web beacons without identifying individual visitors. You can read [Google Analytics Privacy Policy](http://www.google.com/analytics/learn/privacy.html).
+I use Google Analytics on dongdongbh.tech and the Selection Regret and RCQL project pages on dongdongbh.github.io. It uses cookies to measure visits. On the project pages I also measure clicks on paper, PDF, GitHub and data links. These clicks tell me which resources visitors open, not whether a download finishes.
+
+[How Google uses data](https://policies.google.com/technologies/partner-sites) · [Google Analytics opt-out](https://tools.google.com/dlpage/gaoptout)
 
 #### Google Adsense
 

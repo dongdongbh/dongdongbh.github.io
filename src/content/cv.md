@@ -41,8 +41,6 @@ last_modified_at: 2027-01-01T12:00:00-05:00
 <li>Compositional Reasoning</li>
 <li>Embodied AI Evaluation</li>
 <li>Efficient Long-Context Language Models</li>
-<li>Evaluation Methodology for Machine Learning</li>
-<li>Reinforcement Learning</li>
 <li>Autonomous Systems</li>
 </ul>
 
