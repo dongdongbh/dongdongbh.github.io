@@ -187,10 +187,10 @@
   letter-spacing: -0.015em;
 }
 
-.cv-focus-list {
+.cv-page .cv-focus-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   gap: 0 var(--cv-space-xl);
+  max-width: none;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -201,7 +201,6 @@
   padding-block: var(--cv-space-sm);
   border-top: 1px solid var(--cv-rule);
   font-weight: 700;
-  white-space: nowrap;
 }
 
 .cv-entry {
@@ -229,7 +228,7 @@
   text-align: left;
 }
 
-.cv-entry--lead {
+.cv-page h2 + .cv-entry:not(.cv-entry--featured) {
   padding-top: 0;
   border-top: 0;
 }

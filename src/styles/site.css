@@ -145,8 +145,11 @@ a:hover { text-decoration: underline; }
   h3 a { color: var(--ink); }
   h3 a:not(:hover) { text-decoration: none; }
   p { font-size: 1.05rem; margin: .35rem 0 0; max-width: 73ch; }
+  .status { margin-top: .15rem; font-size: .95rem; color: var(--muted); }
   .text-links { margin-top: .5rem; }
 }
+#current-work { margin: .5rem 0 .5rem; font-size: 1.25rem; letter-spacing: -.018em; }
+#current-work + ul { margin: 0 0 1.5rem; padding-inline-start: 1.25rem; }
 .writing-list {
   margin: 1rem 0;
   padding: 0;

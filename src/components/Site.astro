@@ -19,13 +19,16 @@ const fullTitle = home ? 'Dongda Li | ' + title : title + ' | Dongda Li';
 const image = new URL(post?.header?.og_image ?? '/assets/images/og-default.png', origin).href;
 const person = { '@id': origin + 'About/#person' };
 const site = { '@id': origin + '#website' };
-const profile = path === '/About/';
+const profile = ['/', '/About/', '/cv/'].includes(path);
 const graph = [
   { '@type': 'Person', ...person, name: 'Dongda Li', alternateName: ['李东达', 'dongdongbh'],
     url: origin + 'About/', image: origin + 'assets/images/bio-photo.jpg',
+    jobTitle: 'PhD Researcher', affiliation: { '@type': 'CollegeOrUniversity', name: 'Syracuse University', url: 'https://www.syracuse.edu/' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Xi’an University of Technology' },
+    knowsAbout: ['Vision-language models', 'Compositional reasoning', 'Robot policy evaluation', 'Efficient large language models', 'Reinforcement learning'],
     sameAs: ['https://github.com/dongdongbh','https://scholar.google.com/citations?user=rIFpsA0AAAAJ','https://www.linkedin.com/in/dongda-li-509334247/','https://x.com/dongdongbh'] },
   { '@type': 'WebSite', ...site, url: origin.href, name: 'Dongda Li', publisher: person, inLanguage: 'en-HK' },
-  { '@type': profile ? 'ProfilePage' : home ? 'CollectionPage' : 'WebPage', '@id': url + '#webpage',
+  { '@type': profile ? 'ProfilePage' : 'WebPage', '@id': url + '#webpage',
     url, name: fullTitle, description, isPartOf: site, inLanguage: 'en-HK',
     mainEntity: profile ? person : post ? { '@id': url + '#article' } : undefined },
 ];

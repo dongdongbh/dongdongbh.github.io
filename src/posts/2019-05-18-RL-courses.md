@@ -9,7 +9,7 @@ tags:
   - content
   - tutorial
   - note
-description: Reinforcement Learning Course Notes-David Silver
+description: "Notes on David Silver’s reinforcement learning course, from Markov decision processes and model-free control to policy gradients, planning and exploration."
 ---
 
 ## Background

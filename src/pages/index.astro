@@ -3,12 +3,13 @@ import Site from '../components/Site.astro';
 import PostList from '../components/PostList.astro';
 import { posts } from '../content';
 ---
-<Site title="Machine learning and open-source software" home>
+<Site title="Vision-language model researcher and founder of Mindwtr" home
+  description="Dongda Li (李东达) is a PhD researcher at Syracuse University who studies vision-language models and robot evaluation. He founded Mindwtr, an open-source GTD app.">
   <header class="intro">
     <div>
       <h1 id="page-title">Dongda Li <span lang="zh">李东达</span></h1>
-      <p class="role">AI researcher &amp; product builder</p>
-      <p>I'm a PhD researcher at <a href="https://instituteai.syracuse.edu/">Syracuse University</a>. I study how vision-language models understand relationships in images and how reliably they can judge a robot’s work. I also work on efficient long-context language models.</p>
+      <p class="role">Vision-language model researcher &amp; founder of Mindwtr</p>
+      <p>I’m a PhD researcher at <a href="https://instituteai.syracuse.edu/">Syracuse University</a>. I study how vision-language models understand relationships in images and how reliably they can judge a robot’s work. I also work on efficient LLMs.</p>
       <p>I founded <a href="#projects">Mindwtr</a>, an open-source task manager built around Getting Things Done (GTD). More than 30,000 people use it across desktop, mobile and web.</p>
       <nav class="text-links" aria-label="Contact and profiles">
         <a href="mailto:dli160@syr.edu">Email</a>
@@ -18,7 +19,7 @@ import { posts } from '../content';
         <a href="/assets/pdf/Dongda-Li-CV.pdf?v=b34a48ed">CV (PDF)</a>
       </nav>
     </div>
-    <img src="/assets/images/profile.jpg" width="1440" height="1080" fetchpriority="high" alt="Dongda Li by a river surrounded by mountains">
+    <img src="/assets/images/profile.webp" width="1200" height="900" fetchpriority="high" alt="Dongda Li by a river surrounded by mountains">
   </header>
 
   <section id="research">
@@ -32,6 +33,7 @@ import { posts } from '../content';
       </svg>
       <div>
         <h3><a href="/cv/#vision-language-models-and-multimodal-reliability">Compositional reasoning in vision-language models</a></h3>
+        <p class="status">Ongoing research</p>
         <p>Can a model tell “a circle left of a square” from the reverse? I trace where CLIP and SigLIP 2 retain that distinction and where their similarity scores lose it.</p>
       </div>
     </article>
@@ -44,6 +46,7 @@ import { posts } from '../content';
       </svg>
       <div>
         <h3><a href="https://dongdongbh.github.io/selection-regret/">Selection Regret</a></h3>
+        <p class="status">Robot policy evaluation · 2026 preprint</p>
         <p>How much does it cost to choose the wrong robot policy? I study when an automated evaluator ranks policies well but still picks the wrong one.</p>
         <div class="text-links">
           <a href="https://dongdongbh.github.io/selection-regret/">Project</a>
@@ -61,7 +64,8 @@ import { posts } from '../content';
         <path d="M66 12h40v19H66z" fill="none" stroke-dasharray="3 3"/>
       </svg>
       <div>
-        <h3><a href="https://dongdongbh.github.io/RCQL/">RCQL</a></h3>
+        <h3><a href="https://dongdongbh.github.io/RCQL/">Recurrent Conditional Query Learning (RCQL)</a></h3>
+        <p class="status">Neural combinatorial optimization · Knowledge-Based Systems, 2022</p>
         <p>How do you pack thousands of boxes with as little wasted space as possible? We trained a single model to handle packing problems of different sizes.</p>
         <div class="text-links">
           <a href="https://dongdongbh.github.io/RCQL/">Project</a>
@@ -70,17 +74,33 @@ import { posts } from '../content';
         </div>
       </div>
     </article>
-    <a href="/cv/#publications">Publications</a>
-  </section>
-
-  <section id="current-work">
-    <h2>Current work</h2>
+    <h3 id="current-work">Other current work</h3>
     <ul>
       <li>Efficient key-value cache compression for long-context language models.</li>
       <li>Spatial reasoning in vision-language models.</li>
       <li>Honest evaluation and benchmark design for machine learning.</li>
       <li>Priors for federated learning.</li>
     </ul>
+    <a href="/cv/#publications">All publications</a>
+  </section>
+
+  <section id="projects">
+    <h2>Selected projects</h2>
+    <article class="work">
+      <img src="/assets/images/mindwtr-thumb.webp" width="640" height="336" loading="lazy" alt="Mindwtr on desktop and mobile">
+      <div>
+        <h3><a href="https://mindwtr.app/">Mindwtr</a></h3>
+        <p class="status">Open-source software · 30,000+ users · 2,000+ GitHub stars</p>
+        <p>Mindwtr helps people capture ideas, turn them into next actions and review their projects each week. I lead product and engineering, from offline sync to AI integrations.</p>
+        <div class="text-links">
+          <a href="https://mindwtr.app/">Website</a>
+          <a href="https://github.com/dongdongbh/Mindwtr">GitHub</a>
+          <a href="/blog/mindwtr/">Why I built it</a>
+          <a href="https://ecs.syracuse.edu/stories/phd-students-winter-break-project-grows-into-global-productivity-app">Featured by Syracuse University</a>
+        </div>
+      </div>
+    </article>
+    <a href="/projects/">All projects</a>
   </section>
 
   <section id="updates">
@@ -97,23 +117,6 @@ import { posts } from '../content';
     </ul>
   </section>
 
-  <section id="projects">
-    <h2>Selected projects</h2>
-    <article class="work">
-      <img src="/assets/images/mindwtr-og.png" width="1200" height="630" loading="lazy" alt="Mindwtr on desktop and mobile">
-      <div>
-        <h3><a href="https://mindwtr.app/">Mindwtr</a></h3>
-        <p>Mindwtr helps people capture ideas, turn them into next actions and review their projects each week. I lead product and engineering, from offline sync to AI integrations.</p>
-        <div class="text-links">
-          <a href="https://mindwtr.app/">Website</a>
-          <a href="https://github.com/dongdongbh/Mindwtr">GitHub</a>
-          <a href="/blog/mindwtr/">Why I built it</a>
-          <a href="https://ecs.syracuse.edu/stories/phd-students-winter-break-project-grows-into-global-productivity-app">Featured by Syracuse University</a>
-        </div>
-      </div>
-    </article>
-    <a href="/projects/">All projects</a>
-  </section>
   <section id="writing">
     <h2>Recent writing</h2>
     <PostList posts={posts.slice(0, 4)} />

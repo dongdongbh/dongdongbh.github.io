@@ -1,5 +1,5 @@
 ---
-title: "VLM & Multimodal AI Researcher"
+title: "CV: Vision-Language and Multimodal AI Researcher"
 permalink: /cv/
 description: "Dongda Li is a PhD researcher at Syracuse University working on vision-language models, multimodal robustness, and embodied AI evaluation."
 date: 2023-08-01T11:48:41-04:00
@@ -21,7 +21,7 @@ last_modified_at: 2027-01-01T12:00:00-05:00
 <a href="/assets/pdf/Dongda-Li-CV.pdf?v=b34a48ed">Download CV</a>
 </nav>
 </div>
-<img class="cv-hero__portrait" src="/assets/images/profile.jpg" alt="Portrait of Dongda Li">
+<img class="cv-hero__portrait" src="/assets/images/profile.webp" width="1200" height="900" alt="Portrait of Dongda Li">
 </header>
 
 <nav class="cv-section-index" aria-label="CV sections">
@@ -40,7 +40,7 @@ last_modified_at: 2027-01-01T12:00:00-05:00
 <li>Multimodal Robustness</li>
 <li>Compositional Reasoning</li>
 <li>Embodied AI Evaluation</li>
-<li>Efficient Long-Context Language Models</li>
+<li>Efficient LLMs</li>
 <li>Autonomous Systems</li>
 </ul>
 
@@ -65,7 +65,7 @@ Advisor: <a href="https://ecs.syracuse.edu/faculty-staff/senem-velipasalar">Sene
 
 ## Current Research
 
-<div class="cv-entry cv-entry--lead">
+<div class="cv-entry">
 <div>
 <h3>PhD Researcher</h3>
 <p><strong>Syracuse University</strong>, Department of Electrical Engineering and Computer Science<br>
@@ -98,6 +98,7 @@ I also study the reliability of automatic robot-policy evaluators, including rew
 3. Zhaoquan Gu, **Dongda Li**, Nadra Guizani, Xiaojiang Du, and Zhihong Tian. "An Aerial-Computing-Assisted Architecture for Large-Scale Sensor Networks." *IEEE Wireless Communications*, 28(5):43-49, 2021.
 4. **Dongda Li**, Yuexuan Wang, Zhaoquan Gu, Tong Shen, Tianhao Wei, Yongqin Fu, Heming Cui, Mingli Song, and Francis C.M. Lau. "Adler: A Resilient, High-Performance and Energy-Efficient UAV-Enabled Sensor System." [HKU Technical Report TR-2018-01](http://www.cs.hku.hk/research/techreps/document/TR-2018-01.pdf).
 5. Tong Shen, Yuexuan Wang, Zhaoquan Gu, **Dongda Li**, Zhen Cao, Heming Cui, and Francis C.M. Lau. "Alano: An Efficient Neighbor Discovery Algorithm in an Energy-Restricted Large-Scale Network." *IEEE International Conference on Mobile Ad-hoc and Sensor Systems*, 2018.
+6. Yukin Wang, **Dongda Li**, and Bin Dong. "Variable-Speed Rotor Blade, Coaxial Unmanned Helicopter and Single-Rotor Unmanned Helicopter." Granted China patent CN115610648B, 2024.
 
 ## Research Funding and Computing Allocations
 
